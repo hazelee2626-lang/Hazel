@@ -356,16 +356,6 @@ button,input{font-family:inherit}
 }
 .eye-btn:hover{color:#d6f4ff; background:rgba(0,150,255,.15)}
 .eye-btn svg{width:18px; height:18px}
-.rules{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;}
-.rule{
-  display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; color:#6f96bd;
-  padding:2px 8px 2px 5px; border-radius:999px; border:1px solid rgba(90,170,255,.18); background:rgba(4,18,46,.45); transition:.2s;
-}
-.rule i{width:13px; height:13px; border-radius:50%; border:1px solid rgba(120,190,240,.45); display:grid; place-items:center; font-style:normal; transition:.2s}
-.rule i svg{width:9px; height:9px; opacity:0}
-.rule.on{color:#b9ffec; border-color: rgba(60,230,180,.5); background: rgba(10,120,100,.22);}
-.rule.on i{background:#27dfa8; border-color:#27dfa8; color:#03291f}
-.rule.on i svg{opacity:1}
 .verify-row{display:flex; gap:8px; align-items:stretch}
 .verify-row .input{flex:1; min-width:0}
 .captcha-btn{
@@ -438,7 +428,7 @@ button,input{font-family:inherit}
 .detail-desc{margin: 0 0 10px; font-size:15px; line-height:1.65; color:#cfe6fb}
 .tag-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
 .tag{font-size:11px; font-weight:600; color:#9fe4ff; padding:3px 9px; border-radius:999px; background: rgba(0,140,255,.14); border:1px solid rgba(90,200,255,.3)}
-.detail-actions{display:grid; grid-template-columns: 1fr 1fr; gap:9px}
+.detail-actions{display:grid; grid-template-columns: 1fr; gap:9px}
 .detail-actions .btn{height:44px; font-size:14px}
 .card-toast{
   margin-top:10px; display:flex; gap:9px; align-items:flex-start; padding:9px 12px; border-radius:12px;
@@ -503,8 +493,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
   .screen-title{font-size:28px}
   .field-top{flex-wrap:wrap; row-gap:2px}
   .field-hint{text-align:left; font-size:10.5px}
-  .rules{gap:4px}
-  .rule{font-size:10px; padding:2px 7px 2px 4px}
   .captcha-btn{width:104px; height:46px}
   .detail-card{padding: 14px 14px 15px}
   .detail-actions{grid-template-columns: 1fr}
@@ -666,12 +654,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
             <input class="input has-ic has-eye" id="pwInput" type="password" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="비밀번호를 입력하세요">
             <button type="button" class="eye-btn" id="pwToggle" aria-label="비밀번호 표시" aria-pressed="false"><span data-icon="eye"></span></button>
           </div>
-          <div class="rules" id="pwRules">
-            <span class="rule" data-rule="0"><i data-icon="check"></i><span data-i18n="ruleLen">6자리 이상</span></span>
-            <span class="rule" data-rule="1"><i data-icon="check"></i><span data-i18n="ruleLetter">영문 포함</span></span>
-            <span class="rule" data-rule="2"><i data-icon="check"></i><span data-i18n="ruleNum">숫자 포함</span></span>
-            <span class="rule" data-rule="3"><i data-icon="check"></i><span data-i18n="ruleSpecial">특수문자 포함</span></span>
-          </div>
         </div>
 
         <div class="field">
@@ -760,7 +742,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     ko: {
       step1:'언어 선택', step2:'사용자 등록', step3:'비즈니스 플랫폼',
       kicker:'InP · Intellectual and Property',
-      s1Lead:'AI와 함께 지식재산을 기반으로 한, 중 비즈니스의 모든 지원을 하겠습니다. 물론, 영어와 중국어도',
+      s1Lead:'AI와 함께 지식재산을 기반으로 한, 중 비즈니스의 모든 지원을 하겠습니다.',
       backLabel:'이전 단계로 돌아가기',
       s2Title:'사용자 등록',
       s2Sub:'간단한 정보 입력으로 InP Platform을 시작하세요.',
@@ -768,7 +750,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       phoneLabel:'휴대폰 번호', phonePh:'휴대폰 번호를 입력하세요',
       pwLabel:'비밀번호', pwPh:'비밀번호를 입력하세요',
       pwHint:'6자리 이상, 영문 + 숫자 + 특수문자 혼합',
-      ruleLen:'6자리 이상', ruleLetter:'영문 포함', ruleNum:'숫자 포함', ruleSpecial:'특수문자 포함',
       verifyLabel:'인증번호', verifyPh:'인증번호 4자리',
       captchaAria:'인증번호 새로고침 — 클릭하면 새 코드가 발급됩니다',
       btnLogin:'로그인', btnSignup:'회원가입',
@@ -777,15 +758,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       toastSignup:'회원가입 완료 (데모) — InP Platform에 오신 것을 환영합니다.',
       toastLogin:'로그인되었습니다 (데모) — 비즈니스 플랫폼으로 이동합니다.',
       s3Title:'<span class="grad-soft">비즈니스</span> <span class="grad">플랫폼</span>',
-      s3Sub:'InP Platform이 제공하는 5가지 핵심 서비스. 원하는 항목을 선택하고 클릭해 보세요.',
+      s3Sub:'InP Platform이 제공하는 5가지 핵심 서비스. 원하는 항목을 선택하세요',
       s3ComboPh:'원하는 항목을 선택하고, 클릭하세요',
       serviceWord:'SERVICE',
       ovEyebrow:'InP Platform', ovTitle:'서비스를 선택해 주세요',
       ovText:'왼쪽의 글로우 아이콘 또는 위 목록에서 원하는 서비스를 클릭하면 자세한 설명이 표시됩니다.',
       ovDotAria:'서비스 보기',
-      ctaConsult:'상담 문의 (데모)', ctaAi:'AI 질문하기 (데모)',
+      ctaDetail:'희망하시는 내용은 상세하게 작성해주세요',
       toastConsult:'상담 문의가 접수되었습니다 (데모). 담당자가 곧 연락드릴 예정입니다.',
-      toastAi:'AI 질문이 전송되었습니다 (데모). 선택하신 서비스에 대한 답변을 곧 안내해 드립니다.',
       services:[
         { title:'중국 IP법무서비스', desc:'중국의 상표, 특허(실용신안), 디자인의 사전 조사, 출원, 이의신청, 등록', tags:['상표','특허·실용신안','디자인'] },
         { title:'중국 모방 대응 법무서비스', desc:'중국에서의 IP 예방, 침해, 전략적인 대응 및 분석 법무 서비스', tags:['IP 예방','침해 대응','전략 분석'] },
@@ -797,7 +777,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     en: {
       step1:'Language', step2:'Registration', step3:'Business Platform',
       kicker:'InP · Intellectual and Property',
-      s1Lead:'With AI, we support every aspect of Korea–China business built on intellectual property — in English and Chinese as well, of course.',
+      s1Lead:'With AI, we support every aspect of Korea–China business built on intellectual property.',
       backLabel:'Back to the previous step',
       s2Title:'User Registration',
       s2Sub:'Get started with InP Platform in a few quick steps.',
@@ -805,7 +785,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       phoneLabel:'Mobile number', phonePh:'Enter your mobile number',
       pwLabel:'Password', pwPh:'Create a password',
       pwHint:'6+ characters, mixing letters, numbers & special characters',
-      ruleLen:'6+ characters', ruleLetter:'Letter', ruleNum:'Number', ruleSpecial:'Special character',
       verifyLabel:'Verification code', verifyPh:'4-digit code',
       captchaAria:'Refresh verification code — click for a new code',
       btnLogin:'Sign in', btnSignup:'Sign up',
@@ -820,9 +799,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       ovEyebrow:'InP Platform', ovTitle:'Select a service',
       ovText:'Click a glowing orb on the left or a service in the list above to see what it covers.',
       ovDotAria:'View service',
-      ctaConsult:'Contact us (demo)', ctaAi:'Ask AI (demo)',
+      ctaDetail:'Please describe what you would like in detail',
       toastConsult:'Your inquiry has been received (demo). Our team will contact you shortly.',
-      toastAi:'Your question has been sent to the AI assistant (demo). A reply on the selected service will follow shortly.',
       services:[
         { title:'China IP Legal Services', desc:'Preliminary searches, filings, oppositions, and registrations for trademarks, patents (utility models), and designs in China.', tags:['Trademark','Patent','Design'] },
         { title:'China IP Counterfeit Protection Services', desc:'IP prevention, infringement response, strategic enforcement, and analysis legal services in China.', tags:['Prevention','Infringement','Enforcement'] },
@@ -834,7 +812,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     zh: {
       step1:'选择语言', step2:'用户注册', step3:'商业平台',
       kicker:'InP · Intellectual and Property',
-      s1Lead:'依托AI，为以知识产权为基础的韩中商务提供全方位支持，当然也支持英语与中文。',
+      s1Lead:'依托AI，为以知识产权为基础的韩中商务提供全方位支持。',
       backLabel:'返回上一步',
       s2Title:'用户注册',
       s2Sub:'只需简单几步，即可开启 InP Platform。',
@@ -842,7 +820,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       phoneLabel:'手机号码', phonePh:'请输入手机号码',
       pwLabel:'密码', pwPh:'请输入密码',
       pwHint:'6位以上，英文字母 + 数字 + 特殊字符混合',
-      ruleLen:'6位以上', ruleLetter:'英文字母', ruleNum:'数字', ruleSpecial:'特殊字符',
       verifyLabel:'验证码', verifyPh:'4位验证码',
       captchaAria:'刷新验证码 — 点击获取新验证码',
       btnLogin:'登录', btnSignup:'注册',
@@ -857,9 +834,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       ovEyebrow:'InP Platform', ovTitle:'请选择服务',
       ovText:'点击左侧的发光图标或上方列表中的服务，即可查看详细说明。',
       ovDotAria:'查看服务',
-      ctaConsult:'咨询 (演示)', ctaAi:'向 AI 提问 (演示)',
+      ctaDetail:'请详细填写您希望的内容',
       toastConsult:'咨询已提交（演示）。我们将尽快与您联系。',
-      toastAi:'您的提问已发送给 AI 助手（演示），回复将很快显示在这里。',
       services:[
         { title:'中国 IP 法律服务', desc:'中国商标、专利（实用新型）、外观设计的前期检索、申请、异议及注册。', tags:['商标','专利·实用新型','外观设计'] },
         { title:'中国 反假冒服务', desc:'在中国的 IP 预防、侵权应对、战略应对及分析法律服务。', tags:['IP 预防','侵权应对','战略分析'] },
@@ -1024,8 +1000,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       '<p class="detail-desc">' + esc(s.desc) + '</p>' +
       '<div class="tag-row">' + s.tags.map(function(x){ return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<div class="detail-actions">' +
-        '<button type="button" class="btn btn-primary" data-action="consult">' + ICONS.send + '<span>' + esc(t.ctaConsult) + '</span></button>' +
-        '<button type="button" class="btn btn-ghost" data-action="ai">' + ICONS.spark + '<span>' + esc(t.ctaAi) + '</span></button>' +
+        '<button type="button" class="btn btn-primary" data-action="consult">' + ICONS.send + '<span>' + esc(t.ctaDetail) + '</span></button>' +
       '</div>' +
       '<div class="card-toast" id="cardToast" role="status" aria-live="polite" hidden></div>';
   }
@@ -1057,14 +1032,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     }
   }
 
-  function showCardToast(kind){
+  function showCardToast(){
     var t = I18N[state.lang];
     var box = $('#cardToast');
     if(!box) return;
     box.hidden = false;
-    box.className = 'card-toast' + (kind === 'ai' ? ' ai' : '');
-    box.innerHTML = '<span class="ct-ic">' + (kind === 'consult' ? ICONS.check : ICONS.spark) + '</span>' +
-      '<span>' + esc(kind === 'consult' ? t.toastConsult : t.toastAi) + '</span>';
+    box.className = 'card-toast';
+    box.innerHTML = '<span class="ct-ic">' + ICONS.check + '</span>' +
+      '<span>' + esc(t.toastConsult) + '</span>';
     box.style.animation = 'none';
     void box.offsetWidth;
     box.style.animation = '';
@@ -1166,20 +1141,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     inp.classList.remove('ok', 'bad');
     var v = inp.value;
     if(v.length === 4) inp.classList.add(v === capState.code ? 'ok' : 'bad');
-  }
-
-  /* ============ password ============ */
-  var PW_RULES = [
-    function(v){ return v.length >= 6; },
-    function(v){ return /[A-Za-z]/.test(v); },
-    function(v){ return /[0-9]/.test(v); },
-    function(v){ return /[!@#$%^&*()_\-+={}\[\]|\\:;"'<>,.?\/~`]/.test(v); }
-  ];
-  function updatePwRules(){
-    var v = $('#pwInput').value;
-    $$('#pwRules .rule').forEach(function(el){
-      el.classList.toggle('on', !!PW_RULES[Number(el.dataset.rule)](v));
-    });
   }
 
   /* ============ background network ============ */
@@ -1317,7 +1278,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       var dot = e.target.closest('.ov-dot[data-service]');
       if(dot){ selectService(Number(dot.dataset.service), { scroll:false }); return; }
       var act = e.target.closest('[data-action]');
-      if(act) showCardToast(act.dataset.action);
+      if(act) showCardToast();
     });
 
     // account type
@@ -1333,7 +1294,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     });
 
     // password
-    $('#pwInput').addEventListener('input', updatePwRules);
     $('#pwToggle').addEventListener('click', function(){
       var inp = $('#pwInput');
       var show = inp.type === 'password';
@@ -1382,7 +1342,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     // initial
     applyLang('ko');
     drawCaptcha('GKKG');
-    updatePwRules();
     startBackground();
   }
 
