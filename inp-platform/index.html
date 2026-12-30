@@ -138,8 +138,8 @@ button,input{font-family:inherit}
   grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
   align-items:center; gap: clamp(6px, 2vw, 26px);
   width:100%; max-width:1500px; margin:0 auto;
-  padding: 6px clamp(20px, 4vw, 64px) 28px;
-  min-height: calc(100dvh - 65px);
+  padding: 10px clamp(20px, 4vw, 64px) 26px;
+  min-height: 100dvh;
 }
 .stage{position:relative; min-height:600px; align-self:stretch;}
 .orbital,.orb-arc{
@@ -189,11 +189,12 @@ button,input{font-family:inherit}
   font-size:10px; font-weight:700; display:grid; place-items:center;
   box-shadow:0 2px 6px rgba(0,0,0,.4); pointer-events:none;
 }
-.orb[data-service="0"]{left:calc(50% + 44%); top:calc(50% - 76%);}
-.orb[data-service="1"]{left:calc(50% + 76%); top:calc(50% - 44%);}
+/* arc tightened vertically so the top (1) and bottom (5) orbs keep clear margins on every viewport */
+.orb[data-service="0"]{left:calc(50% + 44%); top:calc(50% - 58%);}
+.orb[data-service="1"]{left:calc(50% + 76%); top:calc(50% - 29%);}
 .orb[data-service="2"]{left:calc(50% + 88%); top:50%;}
-.orb[data-service="3"]{left:calc(50% + 76%); top:calc(50% + 44%);}
-.orb[data-service="4"]{left:calc(50% + 44%); top:calc(50% + 76%);}
+.orb[data-service="3"]{left:calc(50% + 76%); top:calc(50% + 29%);}
+.orb[data-service="4"]{left:calc(50% + 44%); top:calc(50% + 58%);}
 
 .panel-area{position:relative; z-index:12; display:flex; justify-content:center; width:100%}
 .screen{width:100%; max-width:590px; display:none;}
@@ -283,8 +284,38 @@ button,input{font-family:inherit}
 .jump-btn:hover{color:#d2f5ff; border-color:#7fdcff}
 .jump-btn span:last-child{display:grid; place-items:center; width:16px; height:16px}
 .jump-btn svg{width:16px; height:16px}
-.feature-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
-.chip{font-size:12px; font-weight:600; color:#a6c9ea; padding:6px 11px; border-radius:999px; border:1px solid rgba(90,170,255,.22); background:rgba(8,30,72,.45)}
+.lang-choice{display:flex; flex-direction:column; gap:10px; max-width:520px; margin-top:6px}
+.lang-card{
+  width:100%; display:flex; align-items:center; gap:14px; text-align:left; padding:0 16px; height:60px;
+  color:#eaf8ff; cursor:pointer; border-radius:16px;
+  background: linear-gradient(180deg, rgba(12,44,104,.78), rgba(5,22,58,.82));
+  border:1px solid rgba(90,205,255,.45);
+  box-shadow: 0 0 0 4px rgba(0,170,255,.06), 0 10px 26px rgba(0,20,60,.42), inset 0 1px 0 rgba(255,255,255,.1);
+  transition:.22s;
+}
+.lang-card:hover{border-color:#8fe8ff; transform: translateY(-1px); box-shadow: 0 0 0 4px rgba(0,190,255,.13), 0 0 26px rgba(0,170,255,.42), inset 0 1px 0 rgba(255,255,255,.16);}
+.lang-card.active{
+  background: linear-gradient(135deg, rgba(0,170,255,.34), rgba(40,100,255,.26));
+  border-color: rgba(0,212,255,.8);
+  box-shadow: 0 0 0 4px rgba(0,200,255,.14), 0 0 26px rgba(0,180,255,.45), inset 0 0 16px rgba(0,200,255,.16);
+}
+.lang-card .lang-flag{width:42px; height:32px; font-size:12px; border-radius:9px}
+.lang-card-title{flex:1; font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.2}
+.lang-card .row-check{width:20px; height:20px; color:#5fe0ff; opacity:0; transition:.2s; flex-shrink:0; display:grid; place-items:center}
+.lang-card .row-check svg{width:18px; height:18px}
+.lang-card.active .row-check{opacity:1}
+
+/* ---------- back navigation (screens 2 & 3) ---------- */
+.screen-nav{display:flex; align-items:center; margin-bottom:8px}
+.back-btn{
+  appearance:none; width:38px; height:38px; border-radius:50%; padding:0; cursor:pointer;
+  display:grid; place-items:center; color:#bfe9ff;
+  background: rgba(6,25,64,.55); border:1px solid rgba(90,190,255,.34);
+  transition:.2s;
+}
+.back-btn svg{width:18px; height:18px}
+.back-btn:hover{color:#fff; border-color:#7fe2ff; background: rgba(12,46,104,.66); box-shadow: 0 0 18px rgba(0,170,255,.35)}
+.back-btn:active{transform: translateY(1px)}
 
 /* ---------- screen 2 ---------- */
 .form-card{
@@ -464,7 +495,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
   .lead{font-size:14.5px; margin-bottom:16px}
   .combo-btn{height:52px; padding:0 13px; gap:10px}
   .combo-value{font-size:15.5px}
-  .feature-chips{margin-top:16px}
+  .lang-card{height:54px; padding:0 13px; gap:11px}
+  .lang-card-title{font-size:15.5px}
+  .screen-nav{margin-bottom:6px}
+  .back-btn{width:36px; height:36px}
   .form-card{padding:15px 13px 13px}
   .screen-title{font-size:28px}
   .field-top{flex-wrap:wrap; row-gap:2px}
@@ -495,34 +529,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
   <div class="stars"></div>
   <div class="earth"></div>
 </div>
-
-<header class="topbar">
-  <a class="brand" href="#" id="brandLink" aria-label="InP Platform">
-    <svg class="brand-mark" viewBox="0 0 44 52" aria-hidden="true">
-      <defs>
-        <linearGradient id="bmFill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#f1fdff"/><stop offset=".55" stop-color="#8fe6ff"/><stop offset="1" stop-color="#2e8bff"/>
-        </linearGradient>
-      </defs>
-      <path d="M22 2.5 41 9.5v17.8c0 10.6-8.6 18.6-19 22.7C11.6 45.9 3 37.9 3 27.3V9.5Z" fill="url(#bmFill)" stroke="#9feaff" stroke-width="1.4"/>
-      <text x="22" y="31.5" text-anchor="middle" font-size="15" font-weight="800" fill="#062b78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">InP</text>
-    </svg>
-    <span class="brand-word">InP</span>
-    <span class="brand-sub">PLATFORM</span>
-  </a>
-
-  <nav class="steps" aria-label="Steps">
-    <button type="button" class="step active" data-step="1" aria-current="step"><span class="step-num">1</span><span data-i18n="step1">언어 선택</span></button>
-    <button type="button" class="step" data-step="2"><span class="step-num">2</span><span data-i18n="step2">사용자 등록</span></button>
-    <button type="button" class="step" data-step="3"><span class="step-num">3</span><span data-i18n="step3">비즈니스 플랫폼</span></button>
-  </nav>
-
-  <div class="lang-switch" role="group" aria-label="Language">
-    <button type="button" data-set-lang="ko" class="active" aria-pressed="true">KR</button>
-    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-    <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
-  </div>
-</header>
 
 <main class="shell">
   <div class="stage">
@@ -613,30 +619,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
         <h1><span class="grad">AI</span> Platform<br><span class="grad-soft">for IP Business</span></h1>
         <p class="lead" data-i18n="s1Lead"></p>
 
-        <div class="combo-wrap" id="langCombo">
-          <button type="button" class="combo-btn" id="langComboBtn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="langList" aria-label="Select Language">
-            <span class="combo-ic" data-icon="globe"></span>
-            <span class="combo-value" data-i18n="s1ComboPh">Select Language</span>
-            <span class="chev" data-icon="chevron"></span>
-          </button>
-          <ul class="combo-list" id="langList" role="listbox" aria-label="Language">
-            <li role="presentation"><button type="button" class="combo-row lang-row" role="option" data-lang-option="en" aria-selected="false"><span class="lang-flag">EN</span><span class="row-title">English</span><span class="row-check" data-icon="check"></span></button></li>
-            <li role="presentation"><button type="button" class="combo-row lang-row" role="option" data-lang-option="ko" aria-selected="true"><span class="lang-flag">한</span><span class="row-title">Korean (한국어)</span><span class="row-check" data-icon="check"></span></button></li>
-            <li role="presentation"><button type="button" class="combo-row lang-row" role="option" data-lang-option="zh" aria-selected="false"><span class="lang-flag">中</span><span class="row-title">Mandarin (中文)</span><span class="row-check" data-icon="check"></span></button></li>
-          </ul>
-        </div>
-        <p class="helper" data-i18n="s1Helper"></p>
-        <button type="button" class="jump-btn" id="jumpBtn"><span data-i18n="s1Jump"></span><span data-icon="arrow"></span></button>
-        <div class="feature-chips">
-          <span class="chip" data-i18n="chip1"></span>
-          <span class="chip" data-i18n="chip2"></span>
-          <span class="chip" data-i18n="chip3"></span>
+        <div class="lang-choice" id="langChoice" role="group" aria-label="Select Language">
+          <button type="button" class="lang-card" data-lang-option="en" aria-pressed="false"><span class="lang-flag">EN</span><span class="lang-card-title">English</span><span class="row-check" data-icon="check"></span></button>
+          <button type="button" class="lang-card" data-lang-option="ko" aria-pressed="true"><span class="lang-flag">한</span><span class="lang-card-title">Korean (한국어)</span><span class="row-check" data-icon="check"></span></button>
+          <button type="button" class="lang-card" data-lang-option="zh" aria-pressed="false"><span class="lang-flag">中</span><span class="lang-card-title">Mandarin (中文)</span><span class="row-check" data-icon="check"></span></button>
         </div>
       </div>
     </section>
 
     <!-- ===== SCREEN 2 ===== -->
     <section class="screen" id="screen-2" data-screen="2" hidden>
+      <div class="screen-nav">
+        <button type="button" class="back-btn" data-back="1" data-icon="arrowLeft" aria-label="Back"></button>
+      </div>
       <header class="panel-head">
         <div class="eyebrow">InP Platform</div>
         <h2 class="screen-title" data-i18n="s2Title">사용자 등록</h2>
@@ -703,6 +698,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
 
     <!-- ===== SCREEN 3 ===== -->
     <section class="screen" id="screen-3" data-screen="3" hidden>
+      <div class="screen-nav">
+        <button type="button" class="back-btn" data-back="2" data-icon="arrowLeft" aria-label="Back"></button>
+      </div>
       <header class="panel-head">
         <div class="eyebrow">InP Platform</div>
         <h2 class="screen-title" data-i18n-html="s3Title"></h2>
@@ -743,6 +741,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+    arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-8.5L2 8.5 21 3Z"/></svg>',
     spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9L11 3Z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></svg>',
     person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.5-5.4 7-5.4s6.2 2 7 5.4"/></svg>',
@@ -761,11 +760,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     ko: {
       step1:'언어 선택', step2:'사용자 등록', step3:'비즈니스 플랫폼',
       kicker:'InP · Intellectual and Property',
-      s1Lead:'지식과 재산을 지키고 키우는 법률·거래·비즈니스의 모든 순간을 AI와 함께. 사용할 언어를 선택하면 바로 시작됩니다.',
-      s1ComboPh:'Select Language',
-      s1Helper:'언어를 선택하면 모든 화면이 해당 언어로 바뀌며 사용자 등록 단계로 이동합니다.',
-      s1Jump:'비즈니스 플랫폼 바로 보기',
-      chip1:'3개 언어 지원', chip2:'AI IP 파트너', chip3:'중국·한국 IP 브리지',
+      s1Lead:'AI와 함께 지식재산을 기반으로 한, 중 비즈니스의 모든 지원을 하겠습니다. 물론, 영어와 중국어도',
+      backLabel:'이전 단계로 돌아가기',
       s2Title:'사용자 등록',
       s2Sub:'간단한 정보 입력으로 InP Platform을 시작하세요.',
       s2AccountLabel:'회원 유형', accIndividual:'개인회원', accCorporate:'기업회원',
@@ -801,11 +797,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     en: {
       step1:'Language', step2:'Registration', step3:'Business Platform',
       kicker:'InP · Intellectual and Property',
-      s1Lead:'From legal protection to trade and business — every step of your intellectual property journey, powered by AI. Choose your language to begin.',
-      s1ComboPh:'Select Language',
-      s1Helper:'Choosing a language switches the entire site instantly and takes you to the registration step.',
-      s1Jump:'Preview Business Platform',
-      chip1:'3 Languages', chip2:'AI IP Partner', chip3:'China–Korea IP Bridge',
+      s1Lead:'With AI, we support every aspect of Korea–China business built on intellectual property — in English and Chinese as well, of course.',
+      backLabel:'Back to the previous step',
       s2Title:'User Registration',
       s2Sub:'Get started with InP Platform in a few quick steps.',
       s2AccountLabel:'Account type', accIndividual:'Individual', accCorporate:'Corporate',
@@ -841,11 +834,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     zh: {
       step1:'选择语言', step2:'用户注册', step3:'商业平台',
       kicker:'InP · Intellectual and Property',
-      s1Lead:'知识产权保护、交易与商业合作——AI 陪伴您知识产权之路的每一步。选择语言，立即开始。',
-      s1ComboPh:'选择语言',
-      s1Helper:'选择语言后，整个网站会立即切换为该语言，并进入用户注册步骤。',
-      s1Jump:'直接查看商业平台',
-      chip1:'支持 3 种语言', chip2:'AI IP 伙伴', chip3:'中韩 IP 桥梁',
+      s1Lead:'依托AI，为以知识产权为基础的韩中商务提供全方位支持，当然也支持英语与中文。',
+      backLabel:'返回上一步',
       s2Title:'用户注册',
       s2Sub:'只需简单几步，即可开启 InP Platform。',
       s2AccountLabel:'会员类型', accIndividual:'个人会员', accCorporate:'企业会员',
@@ -949,22 +939,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       if(t[k] != null) el.setAttribute('placeholder', t[k]);
     });
 
-    // language switch buttons
-    $$('.lang-switch button').forEach(function(b){
-      var on = b.dataset.setLang === lang;
+    // language choice cards (screen 1)
+    $$('[data-lang-option]').forEach(function(b){
+      var on = b.dataset.langOption === lang;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    // language combo rows
-    $$('#langList [data-lang-option]').forEach(function(b){
-      var on = b.dataset.langOption === lang;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
 
     // dynamic attributes
-    var aw = $('#langComboBtn');
-    if(aw) aw.setAttribute('aria-label', t.s1ComboPh);
+    $$('.back-btn').forEach(function(b){ b.setAttribute('aria-label', t.backLabel); });
     var capBtn = $('#captchaBtn');
     if(capBtn){ capBtn.setAttribute('aria-label', t.captchaAria); capBtn.title = t.captchaAria; }
     var pwBtn = $('#pwToggle');
@@ -1281,13 +1264,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       o.insertAdjacentHTML('beforeend', ICONS[SERVICE_KEYS[Number(o.dataset.service)]]);
     });
 
-    // steps + brand
+    // step buttons / brand / topbar (optional — only if present in markup)
+    var brandLink = $('#brandLink');
+    if(brandLink) brandLink.addEventListener('click', function(e){ e.preventDefault(); goScreen(1); });
     $$('.step').forEach(function(b){
       b.addEventListener('click', function(){ goScreen(Number(b.dataset.step)); });
     });
-    $('#brandLink').addEventListener('click', function(e){ e.preventDefault(); goScreen(1); });
-
-    // topbar language switch
     $$('.lang-switch button').forEach(function(b){
       b.addEventListener('click', function(){
         setComboOpen($('#langCombo'), false);
@@ -1295,20 +1277,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       });
     });
 
-    // screen 1 language combo
-    $('#langComboBtn').addEventListener('click', function(){
-      var wrap = $('#langCombo');
-      setComboOpen(wrap, !wrap.classList.contains('open'));
-    });
-    $$('#langList [data-lang-option]').forEach(function(btn){
+    // screen 1: three visible language choices — one click switches language and advances to screen 2
+    $$('#langChoice [data-lang-option]').forEach(function(btn){
       btn.addEventListener('click', function(){
-        var code = btn.dataset.langOption;
-        applyLang(code);
-        setComboOpen($('#langCombo'), false);
-        setTimeout(function(){ goScreen(2); }, 230);
+        applyLang(btn.dataset.langOption);
+        setTimeout(function(){ goScreen(2); }, 220);
       });
     });
-    $('#jumpBtn').addEventListener('click', function(){ goScreen(3); });
+    var jumpBtn = $('#jumpBtn');
+    if(jumpBtn) jumpBtn.addEventListener('click', function(){ goScreen(3); });
+
+    // back navigation on screens 2 & 3
+    $$('[data-back]').forEach(function(b){
+      b.addEventListener('click', function(){ goScreen(Number(b.dataset.back)); });
+    });
 
     // orbs
     $$('.orb').forEach(function(o){
