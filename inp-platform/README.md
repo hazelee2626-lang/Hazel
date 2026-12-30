@@ -1,0 +1,1 @@
+InP Platform page placeholder
