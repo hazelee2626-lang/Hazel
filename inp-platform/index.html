@@ -443,6 +443,95 @@ button,input{font-family:inherit}
 .ct-ic svg{width:12px; height:12px}
 @keyframes toastIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
 
+/* ---------- v4 drill-down screens (IP type / action / CNIPA notice) ---------- */
+:root{--btn-h: clamp(66px, 6.6vw, 88px)}
+body.drill .shell{
+  display:block; max-width:1240px;
+  padding: clamp(14px, 2.6vh, 28px) clamp(14px, 4vw, 48px) 40px;
+}
+body.drill .stage{display:none}
+body.drill .panel-area{display:block; width:100%; max-width:none}
+body.drill .screen{max-width:1120px; margin:0 auto}
+
+.drill-bar{display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; margin-bottom:12px}
+.drill-bar .back-btn{flex-shrink:0}
+.crumbs{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; font-weight:600; line-height:1.3}
+.crumb{
+  display:inline-flex; align-items:center; padding:5px 13px; border-radius:999px; white-space:nowrap;
+  color:#a9d3f4; background: rgba(0,140,255,.12); border:1px solid rgba(90,200,255,.28);
+}
+.crumb.current{
+  color:#fff; background: linear-gradient(135deg, rgba(0,170,255,.34), rgba(40,100,255,.24));
+  border-color: rgba(0,212,255,.66); box-shadow: 0 0 16px rgba(0,170,255,.28), inset 0 0 12px rgba(0,200,255,.12);
+}
+.crumb-sep{color:#5c9bd0; font-size:14px; font-weight:800; line-height:1}
+
+.choice-grid{
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap: clamp(12px, 1.8vw, 24px);
+  margin-top: clamp(14px, 2.6vh, 26px);
+}
+.img-btn{
+  appearance:none; border:0; padding:0; margin:0; background:transparent; cursor:pointer; line-height:0;
+  height:var(--btn-h); border-radius:999px;
+  filter: drop-shadow(0 10px 22px rgba(0,36,110,.5));
+  transition: transform .2s ease, filter .24s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.img-btn img{
+  display:block; height:var(--btn-h); width:auto; max-width:none;
+  pointer-events:none; user-select:none; -webkit-user-drag:none;
+}
+.img-btn:hover, .img-btn:focus-visible{
+  transform: translateY(-3px) scale(1.035);
+  filter: drop-shadow(0 0 16px rgba(0,200,255,.62)) drop-shadow(0 0 30px rgba(0,150,255,.42)) drop-shadow(0 10px 22px rgba(0,36,110,.5));
+}
+.img-btn:active{transform: translateY(0) scale(.97)}
+.img-btn.active{
+  transform: translateY(-2px) scale(1.05);
+  filter: drop-shadow(0 0 20px rgba(110,230,255,.95)) drop-shadow(0 0 42px rgba(0,170,255,.6)) drop-shadow(0 10px 22px rgba(0,36,110,.5));
+}
+.img-btn:focus-visible{outline-offset:5px}
+
+.drill-foot{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top: clamp(18px, 3vh, 30px)}
+.drill-foot .btn{height:46px; padding:0 20px; font-size:14.5px}
+
+.notice-card{
+  position:relative; overflow:hidden; margin: clamp(12px, 2.2vh, 20px) auto 0; max-width:900px;
+  border-radius:22px; padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.6vw, 32px);
+  background: linear-gradient(160deg, rgba(10,36,86,.7), rgba(4,18,48,.62));
+  border:1px solid rgba(96,190,255,.3); backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0,8,30,.5), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.notice-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background: linear-gradient(180deg,#00d4ff,transparent); opacity:.9}
+.notice-head{display:flex; align-items:center; gap:11px; margin-bottom:12px}
+.notice-ic{
+  width:38px; height:38px; border-radius:12px; flex-shrink:0; display:grid; place-items:center; color:#a9ecff;
+  background: radial-gradient(circle at 35% 30%, rgba(0,200,255,.35), rgba(10,50,130,.6));
+  border:1px solid rgba(90,210,255,.45); box-shadow: 0 0 18px rgba(0,170,255,.25);
+}
+.notice-ic svg{width:20px; height:20px}
+.notice-head .eyebrow{margin:0}
+.notice-text{margin:0; font-size: clamp(15px, 1.34vw, 18px); line-height:1.95; color:#dceffd; letter-spacing:-.005em}
+.notice-text strong{color:#fff; font-weight:800}
+.notice-text a{
+  color:#6fe6ff; font-weight:700; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1.5px;
+  white-space:nowrap; transition:color .2s;
+}
+.notice-text a:hover{color:#c9f7ff}
+
+@media (max-width: 860px){
+  :root{--btn-h: clamp(50px, 15.4vw, 68px)}
+  body.drill .shell{padding: 12px 14px 34px}
+  .choice-grid{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); justify-items:center; align-items:center; gap: 14px 8px}
+  .choice-grid.five .img-btn:last-child{grid-column: 1 / -1}
+  .drill-bar{gap:8px 10px; margin-bottom:10px}
+  .crumbs{font-size:12px; gap:5px}
+  .crumb{padding:4px 10px}
+  .notice-text{line-height:1.85}
+  .drill-foot{margin-top:20px}
+}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed; left:50%; bottom: 24px; transform: translate(-50%, 16px); z-index:90;
@@ -702,6 +791,96 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       <article class="detail-card" id="detailCard" aria-live="polite"></article>
     </section>
 
+    <!-- ===== SCREEN 4 (v4) : 중국 IP법무서비스 > IP 유형 선택 ===== -->
+    <section class="screen drill" id="screen-4" data-screen="4" hidden>
+      <div class="drill-bar">
+        <button type="button" class="back-btn" data-back="3" data-icon="arrowLeft" aria-label="이전 단계로 돌아가기"></button>
+        <nav class="crumbs" aria-label="선택 경로">
+          <span class="crumb current">중국 IP법무서비스</span>
+        </nav>
+      </div>
+      <header class="panel-head">
+        <div class="eyebrow">InP Platform</div>
+        <h2 class="screen-title"><span class="grad-soft">중국 IP법무</span> <span class="grad">서비스</span></h2>
+        <div class="title-line"></div>
+        <p class="sub">원하시는 IP 유형을 선택하세요</p>
+      </header>
+
+      <div class="choice-grid four" id="ipTypeGroup" role="group" aria-label="IP 유형 선택">
+        <button type="button" class="img-btn" data-ip="특허" aria-label="특허" aria-pressed="false"><img src="assets/buttons/06-patent.png" alt="특허" width="477" height="310" draggable="false"></button>
+        <button type="button" class="img-btn" data-ip="실용신안" aria-label="실용신안" aria-pressed="false"><img src="assets/buttons/07-utility-model.png" alt="실용신안" width="808" height="310" draggable="false"></button>
+        <button type="button" class="img-btn" data-ip="의장" aria-label="의장" aria-pressed="false"><img src="assets/buttons/08-design.png" alt="의장" width="477" height="310" draggable="false"></button>
+        <button type="button" class="img-btn" data-ip="상표" aria-label="상표" aria-pressed="false"><img src="assets/buttons/09-trademark.png" alt="상표" width="477" height="310" draggable="false"></button>
+      </div>
+
+      <div class="drill-foot">
+        <button type="button" class="btn btn-ghost" data-back="3"><span data-icon="arrowLeft"></span><span>비즈니스 플랫폼으로</span></button>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 5 (v4) : 선택한 IP 유형 > 법무 서비스 선택 ===== -->
+    <section class="screen drill" id="screen-5" data-screen="5" hidden>
+      <div class="drill-bar">
+        <button type="button" class="back-btn" data-back="4" data-icon="arrowLeft" aria-label="이전 단계로 돌아가기"></button>
+        <nav class="crumbs" aria-label="선택 경로">
+          <span class="crumb">중국 IP법무서비스</span>
+          <span class="crumb-sep" aria-hidden="true">›</span>
+          <span class="crumb current" id="crumbIp"></span>
+        </nav>
+      </div>
+      <header class="panel-head">
+        <div class="eyebrow">InP Platform</div>
+        <h2 class="screen-title" id="step5Title"></h2>
+        <div class="title-line"></div>
+        <p class="sub">원하시는 법무 서비스를 선택하세요</p>
+      </header>
+
+      <div class="choice-grid five" id="actGroup" role="group" aria-label="법무 서비스 선택">
+        <button type="button" class="img-btn" data-act="조사" aria-label="조사" aria-pressed="false"><img src="assets/buttons/01-search.png" alt="조사" width="477" height="310" draggable="false"></button>
+        <button type="button" class="img-btn" data-act="출원" aria-label="출원" aria-pressed="false"><img src="assets/buttons/02-filing.png" alt="출원" width="477" height="310" draggable="false"></button>
+        <button type="button" class="img-btn" data-act="이의신청" aria-label="이의신청" aria-pressed="false"><img src="assets/buttons/03-opposition.png" alt="이의신청" width="808" height="310" draggable="false"></button>
+        <button type="button" class="img-btn" data-act="심판청구" aria-label="심판청구" aria-pressed="false"><img src="assets/buttons/04-trial.png" alt="심판청구" width="808" height="310" draggable="false"></button>
+        <button type="button" class="img-btn" data-act="침해대응" aria-label="침해대응" aria-pressed="false"><img src="assets/buttons/05-enforcement.png" alt="침해대응" width="808" height="310" draggable="false"></button>
+      </div>
+
+      <div class="drill-foot">
+        <button type="button" class="btn btn-ghost" data-back="4"><span data-icon="arrowLeft"></span><span>이전 단계로</span></button>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 6 (v4) : CNIPA 안내 ===== -->
+    <section class="screen drill" id="screen-6" data-screen="6" hidden>
+      <div class="drill-bar">
+        <button type="button" class="back-btn" data-back="5" data-icon="arrowLeft" aria-label="이전 단계로 돌아가기"></button>
+        <nav class="crumbs" aria-label="선택 경로">
+          <span class="crumb">중국 IP법무서비스</span>
+          <span class="crumb-sep" aria-hidden="true">›</span>
+          <span class="crumb" id="crumbIp6"></span>
+          <span class="crumb-sep" aria-hidden="true">›</span>
+          <span class="crumb current" id="crumbAct6"></span>
+        </nav>
+      </div>
+      <header class="panel-head">
+        <div class="eyebrow">InP Platform</div>
+        <h2 class="screen-title"><span class="grad-soft">안내</span> <span class="grad">사항</span></h2>
+        <div class="title-line"></div>
+        <p class="sub">아래 내용을 확인해 주세요</p>
+      </header>
+
+      <article class="notice-card">
+        <div class="notice-head">
+          <span class="notice-ic" data-icon="mail"></span>
+          <div class="eyebrow">CNIPA NOTICE</div>
+        </div>
+        <p class="notice-text"><strong>중국 국가 지식산권국(CNIPA)의 상표검색시스템(中国商标网)</strong>은 중국 정부에서 승인된 기관만이 이용할 수 있으므로 Ai 지원 불가하며, 희망하는 1개를 <a href="mailto:lnip@daum.net">lnip@daum.net</a>로 보내주시면, 당사의 전문 요원이 E-mail에 대한 답변 메일을, 1~3일 내 귀하께 E-mail로 보내드리는 법무 서비스입니다.</p>
+      </article>
+
+      <div class="drill-foot">
+        <button type="button" class="btn btn-ghost" data-back="5"><span data-icon="arrowLeft"></span><span>이전 단계로</span></button>
+        <button type="button" class="btn btn-primary" data-back="3"><span data-icon="grid"></span><span>비즈니스 플랫폼으로</span></button>
+      </div>
+    </section>
+
   </div>
 </main>
 
@@ -732,7 +911,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2.2"/></svg>',
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12S5.5 5.5 12 5.5 21.8 12 21.8 12 18.5 18.5 12 18.5 2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6.5 0 9.8 6 9.8 6a17 17 0 0 1-3.2 3.9M6.4 7.9A16.4 16.4 0 0 0 2.2 12s3.3 6 9.8 6c1.3 0 2.5-.25 3.6-.65"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
-    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg>'
+    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="m3.6 7.2 8.4 5.8 8.4-5.8"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>'
   };
 
   var SERVICE_KEYS = ['clipboard','scales','handshake','seal','bulb'];
@@ -847,7 +1028,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
   };
 
   /* ============ state & helpers ============ */
-  var state = { screen:1, lang:'ko', service:null, account:'individual' };
+  var state = { screen:1, lang:'ko', service:null, account:'individual', ipType:null, act:null };
   var capState = { code:'GKKG' };
   var toastTimer = null;
 
@@ -872,6 +1053,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       if(on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
     });
     document.body.dataset.screen = String(n);
+    document.body.classList.toggle('drill', n >= 4);
 
     if(n === 3){
       if(state.service === null){
@@ -1030,6 +1212,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
         if(card && state.screen === 3) card.scrollIntoView({ behavior:'smooth', block:'center' });
       }, 90);
     }
+  }
+
+  /* ============ v4 drill-down: IP 유형 → 법무 서비스 → CNIPA 안내 ============ */
+  function renderDrill(){
+    var ip = state.ipType || '';
+    var act = state.act || '';
+    $$('#ipTypeGroup .img-btn').forEach(function(b){
+      var on = b.dataset.ip === state.ipType;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#actGroup .img-btn').forEach(function(b){
+      var on = b.dataset.act === state.act;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var ci = $('#crumbIp');
+    if(ci) ci.textContent = ip;
+    var ci6 = $('#crumbIp6');
+    if(ci6) ci6.textContent = ip;
+    var ca6 = $('#crumbAct6');
+    if(ca6) ca6.textContent = act;
+    var t5 = $('#step5Title');
+    if(t5) t5.innerHTML = '<span class="grad-soft">' + esc(ip) + '</span> <span class="grad">법무 서비스</span>';
+  }
+
+  function openIpLegal(){
+    state.service = 0;
+    state.ipType = null;
+    state.act = null;
+    syncServiceUI();
+    renderDrill();
+    goScreen(4);
   }
 
   function showCardToast(){
@@ -1258,6 +1473,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       o.addEventListener('click', function(){
         var i = Number(o.dataset.service);
         if(state.screen !== 3) goScreen(3);
+        if(i === 0){ openIpLegal(); return; }
         selectService(i, { scroll:true });
       });
     });
@@ -1270,15 +1486,38 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
     $('#serviceList').addEventListener('click', function(e){
       var row = e.target.closest('[data-service]');
       if(!row) return;
-      selectService(Number(row.dataset.service), { scroll:true });
+      var idx = Number(row.dataset.service);
+      if(idx === 0){ openIpLegal(); return; }
+      selectService(idx, { scroll:true });
     });
 
     // detail card actions
     $('#detailCard').addEventListener('click', function(e){
       var dot = e.target.closest('.ov-dot[data-service]');
-      if(dot){ selectService(Number(dot.dataset.service), { scroll:false }); return; }
+      if(dot){
+        var di = Number(dot.dataset.service);
+        if(di === 0){ openIpLegal(); return; }
+        selectService(di, { scroll:false }); return;
+      }
       var act = e.target.closest('[data-action]');
       if(act) showCardToast();
+    });
+
+    // v4 drill-down: IP 유형 (screen 4) → 법무 서비스 (screen 5) → CNIPA 안내 (screen 6)
+    $('#ipTypeGroup').addEventListener('click', function(e){
+      var b = e.target.closest('[data-ip]');
+      if(!b) return;
+      state.ipType = b.dataset.ip;
+      state.act = null;
+      renderDrill();
+      goScreen(5);
+    });
+    $('#actGroup').addEventListener('click', function(e){
+      var b = e.target.closest('[data-act]');
+      if(!b) return;
+      state.act = b.dataset.act;
+      renderDrill();
+      goScreen(6);
     });
 
     // account type
