@@ -16,6 +16,7 @@
   --radius: 22px;
   --sphere: clamp(270px, 28vw, 372px);
   --orb: calc(var(--sphere) * 0.205);
+  --imgw: calc(var(--sphere) * 1.2543);
   --font: 'Pretendard','Apple SD Gothic Neo','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR','Noto Sans CJK KR','PingFang SC','Hiragino Sans GB','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei','Microsoft YaHei',sans-serif;
 }
 *{box-sizing:border-box}
@@ -153,6 +154,9 @@ button,input{font-family:inherit}
 }
 @keyframes breathe{0%,100%{opacity:.75; transform:scale(.97)}50%{opacity:1; transform:scale(1.03)}}
 .orb-svg{width:100%; height:100%; overflow:visible; display:block; position:relative; filter: drop-shadow(0 0 26px rgba(0,140,255,.35));}
+/* v5: original hand-cupping artwork replaces the shield svg; crop 666x776, orb center at (417,380) = 62.613% 48.969% */
+.orb-img{position:absolute; left:50%; top:50%; width: var(--imgw); height:auto; max-width:none; display:block;
+  transform: translate(calc(var(--imgw) * -0.62613), -48.969%); pointer-events:none; -webkit-user-drag:none;}
 .spin-slow{animation: spin 44s linear infinite; transform-origin:300px 300px;}
 .spin-mid{animation: spin 34s linear infinite; transform-origin:300px 300px;}
 .spin-fast{animation: spin 20s linear infinite reverse; transform-origin:300px 300px;}
@@ -552,7 +556,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
 
 /* ---------- mobile ---------- */
 @media (max-width: 960px){
-  :root{--sphere: 210px}
+  :root{--sphere: 210px; --imgw: 79.86vw}
   .topbar{flex-wrap:wrap; row-gap:8px; gap:8px 12px; padding: 9px 14px 10px; min-height:0}
   .brand{margin-right:auto}
   .brand-sub{display:none}
@@ -561,7 +565,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
   .step-num{width:17px; height:17px; font-size:10px}
   .lang-switch button{padding:5px 9px; font-size:11.5px}
   .shell{display:flex; flex-direction:column; align-items:center; padding: 4px 14px 36px; min-height:0; gap:2px}
-  .stage{width:100%; min-height:0; align-self:auto; display:flex; flex-direction:column; align-items:center; padding: 4px 0 2px; height:auto}
+  .stage{width:100%; min-height:0; align-self:auto; display:flex; flex-direction:column; align-items:center; height:auto;
+    padding: calc(0.5706 * var(--imgw) - 109px) 0 calc(0.5946 * var(--imgw) - 153px)}
+  .orb-img{transform: translate(-50vw, -48.969%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 46px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 46px), transparent 100%)}
   .orbital{position:relative; left:auto; top:auto; transform:none; width:210px; height:210px}
   .orb-arc{position:static; left:auto; top:auto; transform:none; width:auto; height:auto; display:flex; justify-content:center; gap:10px; margin-top:8px; pointer-events:auto}
   .orb{position:relative; left:auto !important; top:auto !important; margin:0; width:52px; height:52px; flex:0 0 52px}
@@ -610,72 +618,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
 <main class="shell">
   <div class="stage">
     <div class="orbital">
-      <svg class="orb-svg" viewBox="0 0 600 600" role="img" aria-label="InP shield in glowing orbital sphere">
-        <defs>
-          <radialGradient id="gSphere" cx="50%" cy="40%" r="62%">
-            <stop offset="0" stop-color="#9eeeff" stop-opacity=".42"/>
-            <stop offset=".42" stop-color="#1f7dff" stop-opacity=".26"/>
-            <stop offset="1" stop-color="#031238" stop-opacity=".04"/>
-          </radialGradient>
-          <linearGradient id="gShield" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset=".48" stop-color="#dcf8ff"/>
-            <stop offset="1" stop-color="#86ddff"/>
-          </linearGradient>
-          <linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset="1" stop-color="#4fd2ff"/>
-          </linearGradient>
-          <linearGradient id="gInP" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#0a3a94"/>
-            <stop offset="1" stop-color="#0d6be0"/>
-          </linearGradient>
-          <linearGradient id="gFlare" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#00d4ff" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#9ff0ff" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#00d4ff" stop-opacity="0"/>
-          </linearGradient>
-          <filter id="fGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="9" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <filter id="fBlur" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="16"/>
-          </filter>
-        </defs>
-
-        <circle cx="300" cy="300" r="260" fill="#1a7dff" opacity=".12" filter="url(#fBlur)"/>
-        <circle cx="300" cy="300" r="256" fill="none" stroke="#49c8ff" stroke-opacity=".18" stroke-width="1.2"/>
-        <circle cx="300" cy="300" r="232" fill="none" stroke="#49c8ff" stroke-opacity=".24" stroke-width="1" stroke-dasharray="2 8"/>
-        <circle cx="300" cy="300" r="200" fill="url(#gSphere)" stroke="#6fe0ff" stroke-opacity=".6" stroke-width="1.6"/>
-
-        <g class="spin-mid">
-          <ellipse cx="300" cy="300" rx="200" ry="62" fill="none" stroke="#69dcff" stroke-opacity=".34" stroke-width="1"/>
-          <ellipse cx="300" cy="300" rx="200" ry="62" fill="none" stroke="#69dcff" stroke-opacity=".22" stroke-width="1" transform="rotate(60 300 300)"/>
-          <ellipse cx="300" cy="300" rx="200" ry="62" fill="none" stroke="#69dcff" stroke-opacity=".22" stroke-width="1" transform="rotate(-60 300 300)"/>
-        </g>
-        <circle class="spin-fast" cx="300" cy="300" r="176" fill="none" stroke="#8feaff" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="4 9" stroke-linecap="round"/>
-        <circle class="spin-slow" cx="300" cy="300" r="148" fill="none" stroke="#bff4ff" stroke-opacity=".22" stroke-width="1" stroke-dasharray="1 12" stroke-linecap="round"/>
-
-        <g class="orbit-dots">
-          <circle cx="300" cy="44" r="3" fill="#bff4ff"/>
-          <circle cx="512" cy="420" r="2.4" fill="#8fe8ff"/>
-          <circle cx="88" cy="200" r="2" fill="#8fe8ff"/>
-          <circle cx="470" cy="120" r="1.8" fill="#c8f6ff"/>
-          <circle cx="120" cy="450" r="2" fill="#9eeeff"/>
-        </g>
-
-        <g>
-          <ellipse cx="300" cy="300" rx="292" ry="2.4" fill="url(#gFlare)"/>
-          <ellipse cx="300" cy="300" rx="130" ry="1.3" fill="#ffffff" opacity=".85"/>
-        </g>
-
-        <g filter="url(#fGlow)">
-          <path d="M300 138 C333 161 373 176 422 185 V305 C422 386 369 447 300 480 C231 447 178 386 178 305 V185 C227 176 267 161 300 138 Z" fill="url(#gShield)" stroke="url(#gEdge)" stroke-width="5.5" stroke-linejoin="round"/>
-          <path d="M300 158 C329 178 364 191 405 199 V305 C405 375 360 428 300 458 C240 428 195 375 195 305 V199 C236 191 271 178 300 158 Z" fill="none" stroke="#2b9ee8" stroke-opacity=".5" stroke-width="2"/>
-        </g>
-        <text x="300" y="344" text-anchor="middle" font-size="120" font-weight="800" letter-spacing="-2" fill="url(#gInP)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif">InP</text>
-      </svg>
+      <img class="orb-img" src="assets/inp-hand.png" width="666" height="776" alt="InP — wireframe hand cupping the glowing InP shield globe" draggable="false">
     </div>
 
     <div class="orb-arc" id="orbArc">
@@ -699,7 +642,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
         <div class="lang-choice" id="langChoice" role="group" aria-label="Select Language">
           <button type="button" class="lang-card" data-lang-option="en" aria-pressed="false"><span class="lang-flag">EN</span><span class="lang-card-title">English</span><span class="row-check" data-icon="check"></span></button>
           <button type="button" class="lang-card" data-lang-option="ko" aria-pressed="true"><span class="lang-flag">한</span><span class="lang-card-title">Korean (한국어)</span><span class="row-check" data-icon="check"></span></button>
-          <button type="button" class="lang-card" data-lang-option="zh" aria-pressed="false"><span class="lang-flag">中</span><span class="lang-card-title">Mandarin (中文)</span><span class="row-check" data-icon="check"></span></button>
+          <button type="button" class="lang-card" data-lang-option="zh" aria-pressed="false"><span class="lang-flag">中</span><span class="lang-card-title">Chinese (中文)</span><span class="row-check" data-icon="check"></span></button>
         </div>
       </div>
     </section>
@@ -776,17 +719,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
         <div class="eyebrow">InP Platform</div>
         <h2 class="screen-title" data-i18n-html="s3Title"></h2>
         <div class="title-line"></div>
-        <p class="sub" data-i18n="s3Sub"></p>
       </header>
-
-      <div class="combo-wrap open" id="serviceCombo">
-        <button type="button" class="combo-btn" id="serviceComboBtn" role="combobox" aria-haspopup="listbox" aria-expanded="true" aria-controls="serviceList">
-          <span class="combo-ic" data-icon="search"></span>
-          <span class="combo-value placeholder" id="serviceComboValue" data-i18n="s3ComboPh">원하는 항목을 선택하고, 클릭하세요</span>
-          <span class="chev" data-icon="chevron"></span>
-        </button>
-        <ul class="combo-list service-list" id="serviceList" role="listbox" aria-label="Services"></ul>
-      </div>
 
       <article class="detail-card" id="detailCard" aria-live="polite"></article>
     </section>
@@ -939,11 +872,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       toastSignup:'회원가입 완료 (데모) — InP Platform에 오신 것을 환영합니다.',
       toastLogin:'로그인되었습니다 (데모) — 비즈니스 플랫폼으로 이동합니다.',
       s3Title:'<span class="grad-soft">비즈니스</span> <span class="grad">플랫폼</span>',
-      s3Sub:'InP Platform이 제공하는 5가지 핵심 서비스. 원하는 항목을 선택하세요',
-      s3ComboPh:'원하는 항목을 선택하고, 클릭하세요',
       serviceWord:'SERVICE',
       ovEyebrow:'InP Platform', ovTitle:'서비스를 선택해 주세요',
-      ovText:'왼쪽의 글로우 아이콘 또는 위 목록에서 원하는 서비스를 클릭하면 자세한 설명이 표시됩니다.',
+      ovText:'왼쪽의 글로우 아이콘을 클릭하면 자세한 설명이 표시됩니다.',
       ovDotAria:'서비스 보기',
       ctaDetail:'희망하시는 내용은 상세하게 작성해주세요',
       toastConsult:'상담 문의가 접수되었습니다 (데모). 담당자가 곧 연락드릴 예정입니다.',
@@ -974,11 +905,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       toastSignup:'Sign-up complete (demo) — Welcome to InP Platform.',
       toastLogin:'Signed in (demo) — Opening the Business Platform.',
       s3Title:'<span class="grad-soft">Business</span> <span class="grad">Platform</span>',
-      s3Sub:'Five core services from InP Platform. Select the service you need.',
-      s3ComboPh:'Please select the service you need',
       serviceWord:'SERVICE',
       ovEyebrow:'InP Platform', ovTitle:'Select a service',
-      ovText:'Click a glowing orb on the left or a service in the list above to see what it covers.',
+      ovText:'Click a glowing orb on the left to see what it covers.',
       ovDotAria:'View service',
       ctaDetail:'Please describe what you would like in detail',
       toastConsult:'Your inquiry has been received (demo). Our team will contact you shortly.',
@@ -1009,11 +938,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       toastSignup:'注册成功（演示）— 欢迎使用 InP Platform。',
       toastLogin:'已登录（演示）— 正在进入商业平台。',
       s3Title:'<span class="grad-soft">商业</span><span class="grad">平台</span>',
-      s3Sub:'InP Platform 提供的五大核心服务，请选择您需要的服务。',
-      s3ComboPh:'请选择您需要的服务',
       serviceWord:'服务',
       ovEyebrow:'InP Platform', ovTitle:'请选择服务',
-      ovText:'点击左侧的发光图标或上方列表中的服务，即可查看详细说明。',
+      ovText:'点击左侧的发光图标，即可查看详细说明。',
       ovDotAria:'查看服务',
       ctaDetail:'请详细填写您希望的内容',
       toastConsult:'咨询已提交（演示）。我们将尽快与您联系。',
@@ -1478,12 +1405,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, .combo-btn:focus-vis
       });
     });
 
-    // screen 3 combo
-    $('#serviceComboBtn').addEventListener('click', function(){
+    // screen 3 combo (v5: the magnifier combo/list was removed from screen 3 — guard for absence)
+    var s3ComboBtn = $('#serviceComboBtn');
+    if(s3ComboBtn) s3ComboBtn.addEventListener('click', function(){
       var wrap = $('#serviceCombo');
-      setComboOpen(wrap, !wrap.classList.contains('open'));
+      if(wrap) setComboOpen(wrap, !wrap.classList.contains('open'));
     });
-    $('#serviceList').addEventListener('click', function(e){
+    var s3List = $('#serviceList');
+    if(s3List) s3List.addEventListener('click', function(e){
       var row = e.target.closest('[data-service]');
       if(!row) return;
       var idx = Number(row.dataset.service);
